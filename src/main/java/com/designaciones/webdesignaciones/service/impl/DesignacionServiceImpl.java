@@ -469,6 +469,26 @@ public class DesignacionServiceImpl implements DesignacionService {
     }
 
     @Override
+    public GetEstadisticasArbitroDetalleDTO obtenerEstadisticasArbitro(Long idArbitro, LocalDateTime inicio, LocalDateTime fin, Integer estado, String orden, int page, int size) {
+        return designacionEstadisticasService.obtenerEstadisticasArbitro(idArbitro, inicio, fin, estado, orden, page, size);
+    }
+
+    @Override
+    public GetEstadisticasArbitroDetalleDTO obtenerEstadisticasArbitro(Long idArbitro, LocalDateTime inicio, LocalDateTime fin, Integer estado, List<Long> idsCanchas, String orden, int page, int size) {
+        return designacionEstadisticasService.obtenerEstadisticasArbitro(idArbitro, inicio, fin, estado, idsCanchas, orden, page, size);
+    }
+
+    @Override
+    public Page<CanchaEstadisticaDTO> obtenerEstadisticasCanchasPorArbitro(Long idArbitro, LocalDateTime inicio, LocalDateTime fin, Integer estado, String sortBy, int page, int size) {
+        return designacionEstadisticasService.obtenerEstadisticasCanchasPorArbitro(idArbitro, inicio, fin, estado, sortBy, page, size);
+    }
+
+    @Override
+    public Page<CanchaEstadisticaDTO> obtenerEstadisticasCanchasPorArbitro(Long idArbitro, LocalDateTime inicio, LocalDateTime fin, Integer estado, List<Long> idsCanchas, String sortBy, int page, int size) {
+        return designacionEstadisticasService.obtenerEstadisticasCanchasPorArbitro(idArbitro, inicio, fin, estado, idsCanchas, sortBy, page, size);
+    }
+
+    @Override
     public GetComparacionEstadisticasArbitrosDTO obtenerEstadisticasComparativas(List<Long> idsArbitros, int mesInicio, int mesFin) {
         return designacionEstadisticasService.obtenerEstadisticasComparativas(idsArbitros, mesInicio, mesFin);
     }

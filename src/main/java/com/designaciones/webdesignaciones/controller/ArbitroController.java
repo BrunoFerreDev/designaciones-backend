@@ -12,6 +12,7 @@ import com.designaciones.webdesignaciones.service.ArbitroService;
 import com.designaciones.webdesignaciones.service.SuspencionService;
 import com.designaciones.webdesignaciones.dto.get.EstadoCuentaArbitroDTO;
 import com.designaciones.webdesignaciones.dto.get.GetEstadisticasArbitroDetalleDTO;
+import com.designaciones.webdesignaciones.dto.get.CanchaEstadisticaDTO;
 import com.designaciones.webdesignaciones.dto.post.ActualizarRolesBulkDTO;
 import com.designaciones.webdesignaciones.dto.post.CambiarContraseniaDTO;
 import com.designaciones.webdesignaciones.service.ArbitroCredentialService;
@@ -100,11 +101,27 @@ public class ArbitroController {
     public ResponseEntity<GetEstadisticasArbitroDetalleDTO> getMisEstadisticas(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin,
+            @RequestParam(required = false) Integer estado,
+            @RequestParam(required = false) List<Long> idsCanchas,
             @RequestParam(required = false, defaultValue = "DESC") String orden,
             @RequestParam(required = false, defaultValue = "0") int page,
             @RequestParam(required = false, defaultValue = "10") int size,
             Authentication authentication) {
-        return ResponseEntity.ok(arbitroMeService.getMisEstadisticas(authentication.getName(), inicio, fin, orden, page, size));
+        return ResponseEntity.ok(arbitroMeService.getMisEstadisticas(authentication.getName(), inicio, fin, estado, idsCanchas, orden, page, size));
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping(value = "/me/estadisticas/canchas", name = "Estadísticas de canchas del árbitro autenticado")
+    public ResponseEntity<Page<CanchaEstadisticaDTO>> getMisEstadisticasCanchas(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin,
+            @RequestParam(required = false) Integer estado,
+            @RequestParam(required = false) List<Long> idsCanchas,
+            @RequestParam(required = false, defaultValue = "partidos") String sortBy,
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "10") int size,
+            Authentication authentication) {
+        return ResponseEntity.ok(arbitroMeService.getMisEstadisticasCanchas(authentication.getName(), inicio, fin, estado, idsCanchas, sortBy, page, size));
     }
 
     @PreAuthorize("hasRole('SUPERUSER')")

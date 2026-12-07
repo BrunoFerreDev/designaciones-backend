@@ -4,6 +4,7 @@ import com.designaciones.webdesignaciones.dto.get.GetComparacionEstadisticasArbi
 import com.designaciones.webdesignaciones.dto.get.GetDesignacionDTO;
 import com.designaciones.webdesignaciones.dto.get.GetEstadisticasArbitroDetalleDTO;
 import com.designaciones.webdesignaciones.dto.get.GetEstadisticasDesignacionesDTO;
+import com.designaciones.webdesignaciones.dto.get.CanchaEstadisticaDTO;
 import com.designaciones.webdesignaciones.dto.get.GetHistorialArbitroDTO;
 import com.designaciones.webdesignaciones.dto.get.GetHistorialEstadoDTO;
 import com.designaciones.webdesignaciones.dto.post.DesignacionDTO;
@@ -193,14 +194,30 @@ public class DesignacionController {
             @PathVariable Long idArbitro,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin,
+            @RequestParam(required = false) Integer estado,
+            @RequestParam(required = false) List<Long> idsCanchas,
             @RequestParam(required = false, defaultValue = "DESC") String orden,
             @RequestParam(required = false, defaultValue = "0") int page,
             @RequestParam(required = false, defaultValue = "10") int size) {
-        LocalDate fechaInicio = inicio != null ? inicio : LocalDate.now().withDayOfMonth(1);
-        LocalDate fechaFin = fin != null ? fin : LocalDate.now().withDayOfMonth(LocalDate.now().lengthOfMonth());
-        LocalDateTime start = fechaInicio.atStartOfDay();
-        LocalDateTime end = fechaFin.atTime(LocalTime.MAX);
-        return ResponseEntity.ok(designacionEstadisticasService.obtenerEstadisticasArbitro(idArbitro, start, end, orden, page, size));
+        LocalDateTime start = inicio != null ? inicio.atStartOfDay() : null;
+        LocalDateTime end = fin != null ? fin.atTime(LocalTime.MAX) : null;
+        return ResponseEntity.ok(designacionEstadisticasService.obtenerEstadisticasArbitro(idArbitro, start, end, estado, idsCanchas, orden, page, size));
+    }
+
+    @PreAuthorize("hasAnyRole('SUPERUSER', 'PRESIDENTE', 'SECRETARIO', 'DESIGNADOR')")
+    @GetMapping(value = "/estadisticas/arbitro/{idArbitro}/canchas", name = "Obtener Estadísticas de Canchas por Árbitro")
+    public ResponseEntity<Page<CanchaEstadisticaDTO>> obtenerEstadisticasCanchasArbitro(
+            @PathVariable Long idArbitro,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin,
+            @RequestParam(required = false) Integer estado,
+            @RequestParam(required = false) List<Long> idsCanchas,
+            @RequestParam(required = false, defaultValue = "partidos") String sortBy,
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "10") int size) {
+        LocalDateTime start = inicio != null ? inicio.atStartOfDay() : null;
+        LocalDateTime end = fin != null ? fin.atTime(LocalTime.MAX) : null;
+        return ResponseEntity.ok(designacionEstadisticasService.obtenerEstadisticasCanchasPorArbitro(idArbitro, start, end, estado, idsCanchas, sortBy, page, size));
     }
 
     @PreAuthorize("hasAnyRole('SUPERUSER', 'DESIGNADOR')")

@@ -22,4 +22,7 @@ public class GetEstadisticasArbitroDetalleDTO {
     private Map<String, Integer> designacionesPorEstado;
     private Page<CanchaEstadisticaDTO> estadisticasCanchas;
     private Map<String, Integer> designacionesPorCategoria;
+    private double promedioPartidosPorDesignacion;
+    private int totalCanchasDistintas;
+    private CanchaEstadisticaDTO canchaMasFrecuente;
 }

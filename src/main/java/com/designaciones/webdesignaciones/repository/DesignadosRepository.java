@@ -63,6 +63,10 @@ public interface DesignadosRepository extends JpaRepository<Designados, Long> {
 
     List<Designados> findByArbitro_IdArbitro(Long idArbitro);
 
+    List<Designados> findByArbitro_IdArbitroOrderByDesignacion_FechaDesc(Long idArbitro);
+
+    List<Designados> findByArbitro_IdArbitroOrderByDesignacion_FechaAsc(Long idArbitro);
+
     Optional<Designados> findFirstByDesignacion_Cancha_IdCanchaAndDesignacion_FechaBeforeOrderByDesignacion_FechaDesc(Long idCancha, LocalDateTime fecha);
 
     Optional<Designados> findFirstByArbitroOrderByDesignacionFechaDesc(Arbitro arbitro);

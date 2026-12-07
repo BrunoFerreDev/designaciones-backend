@@ -5,6 +5,7 @@ import com.designaciones.webdesignaciones.dto.get.GetArbitroDTO;
 import com.designaciones.webdesignaciones.dto.get.GetDesignacionDTO;
 import com.designaciones.webdesignaciones.dto.get.GetPrestamoDTO;
 import com.designaciones.webdesignaciones.dto.get.GetSuspencionDTO;
+import com.designaciones.webdesignaciones.dto.get.CanchaEstadisticaDTO;
 import com.designaciones.webdesignaciones.dto.post.ArbitroDisponibilidadDTO;
 import com.designaciones.webdesignaciones.model.Arbitro;
 import com.designaciones.webdesignaciones.model.DeudaGasto;
@@ -139,11 +140,36 @@ public class ArbitroMeServiceImpl implements ArbitroMeService {
     @Override
     @Transactional(readOnly = true)
     public GetEstadisticasArbitroDetalleDTO getMisEstadisticas(String whatsapp, LocalDate inicio, LocalDate fin, String orden, int page, int size) {
+        return getMisEstadisticas(whatsapp, inicio, fin, null, orden, page, size);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public GetEstadisticasArbitroDetalleDTO getMisEstadisticas(String whatsapp, LocalDate inicio, LocalDate fin, Integer estado, String orden, int page, int size) {
+        return getMisEstadisticas(whatsapp, inicio, fin, estado, null, orden, page, size);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public GetEstadisticasArbitroDetalleDTO getMisEstadisticas(String whatsapp, LocalDate inicio, LocalDate fin, Integer estado, List<Long> idsCanchas, String orden, int page, int size) {
         Arbitro arbitro = getArbitroByWhatsapp(whatsapp);
-        LocalDate fechaInicio = inicio != null ? inicio : LocalDate.now().withDayOfMonth(1);
-        LocalDate fechaFin = fin != null ? fin : LocalDate.now().withDayOfMonth(LocalDate.now().lengthOfMonth());
-        LocalDateTime start = fechaInicio.atStartOfDay();
-        LocalDateTime end = fechaFin.atTime(LocalTime.MAX);
-        return designacionService.obtenerEstadisticasArbitro(arbitro.getIdArbitro(), start, end, orden, page, size);
+        LocalDateTime start = inicio != null ? inicio.atStartOfDay() : null;
+        LocalDateTime end = fin != null ? fin.atTime(LocalTime.MAX) : null;
+        return designacionService.obtenerEstadisticasArbitro(arbitro.getIdArbitro(), start, end, estado, idsCanchas, orden, page, size);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<CanchaEstadisticaDTO> getMisEstadisticasCanchas(String whatsapp, LocalDate inicio, LocalDate fin, Integer estado, String sortBy, int page, int size) {
+        return getMisEstadisticasCanchas(whatsapp, inicio, fin, estado, null, sortBy, page, size);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<CanchaEstadisticaDTO> getMisEstadisticasCanchas(String whatsapp, LocalDate inicio, LocalDate fin, Integer estado, List<Long> idsCanchas, String sortBy, int page, int size) {
+        Arbitro arbitro = getArbitroByWhatsapp(whatsapp);
+        LocalDateTime start = inicio != null ? inicio.atStartOfDay() : null;
+        LocalDateTime end = fin != null ? fin.atTime(LocalTime.MAX) : null;
+        return designacionService.obtenerEstadisticasCanchasPorArbitro(arbitro.getIdArbitro(), start, end, estado, idsCanchas, sortBy, page, size);
     }
 }

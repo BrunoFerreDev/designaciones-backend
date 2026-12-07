@@ -5,6 +5,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+import java.util.Map;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -16,4 +19,8 @@ public class CanchaEstadisticaDTO {
     private int totalDesignaciones;
     private int totalPartidos;
     private int totalDesignacionesFinalizadas;
+    private Map<String, Integer> designacionesPorEstado;
+    private Map<String, Integer> partidosPorCategoriaArbitro;
+    private LocalDateTime ultimaFechaDesignacion;
+    private LocalDateTime primeraFechaDesignacion;
 }
